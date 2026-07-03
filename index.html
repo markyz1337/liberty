@@ -1075,7 +1075,6 @@
     line-height: 1.4;
   }
 
-  /* ─── Footer ─── */
   .footer {
     margin-top: 4rem;
     padding-top: 1.5rem;
@@ -1085,10 +1084,90 @@
     color: var(--muted);
     font-family: 'JetBrains Mono', monospace;
   }
+
+  /* ─── Password Gate ─── */
+  #password-gate {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 1.5rem;
+  }
+
+  .gate-box {
+    max-width: 340px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .gate-box h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .gate-box input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 0.75rem;
+  }
+
+  .gate-box input:focus { border-color: var(--gold); }
+
+  .gate-box button {
+    width: 100%;
+    background: var(--gold);
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: #0e1117;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .gate-hint {
+    margin-top: 1rem;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .gate-error {
+    color: var(--red);
+    font-size: 12px;
+    margin-top: 0.5rem;
+    min-height: 16px;
+  }
 </style>
+
 </head>
 <body>
-<div class="page">
+
+<div id="password-gate">
+  <div class="gate-box">
+    <h2>Acces protejat</h2>
+    <input type="password" id="gate-input" placeholder="Parolă" autocomplete="off">
+    <button onclick="checkGatePassword()">Intră</button>
+    <div class="gate-error" id="gate-error"></div>
+    <div class="gate-hint">Hint: În ce se investește?</div>
+  </div>
+</div>
+
+<div class="page" id="page-content" style="display:none;">
+
 
   <!-- HEADER -->
 <div class="header">
@@ -2002,5 +2081,37 @@ const age = 23;
   })();
 
 </script>
+<script>
+  (function() {
+    const VALID = ['obligatiuni', 'obligațiuni'];
+    const input = document.getElementById('gate-input');
+
+    function tryUnlock() {
+      const val = input.value.trim().toLowerCase();
+      if (VALID.includes(val)) {
+        document.getElementById('password-gate').style.display = 'none';
+        document.getElementById('page-content').style.display = 'block';
+        sessionStorage.setItem('plan-unlocked', '1');
+      } else {
+        document.getElementById('gate-error').textContent = 'Parolă greșită.';
+      }
+    }
+
+    window.checkGatePassword = tryUnlock;
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
+    input.addEventListener('input', () => {
+      const val = input.value.trim().toLowerCase();
+      if (VALID.includes(val)) tryUnlock();
+    });
+
+
+    if (sessionStorage.getItem('plan-unlocked') === '1') {
+      document.getElementById('password-gate').style.display = 'none';
+      document.getElementById('page-content').style.display = 'block';
+    }
+  })();
+</script>
+
 </body>
+
 </html>
