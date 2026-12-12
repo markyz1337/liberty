@@ -1176,10 +1176,6 @@
 
   <!-- HEADER -->
 <div class="header">
-  <div class="header-eyebrow">
-    Plan personal · Vârsta curentă: <span id="age-display"></span>
-    <span style="color:var(--muted); letter-spacing:0.1em;">22.06.2026</span>
-  </div>
   <h1>Drumul spre<br><em>libertate financiară</em></h1>
   <p class="header-sub">Obiectiv total: 300.000 € · Strategie în trei etape</p>
 <div style="margin-top:1.25rem; display:inline-flex; align-items:center; gap:0.6rem; background:rgba(201,168,76,0.06); border:1px solid rgba(201,168,76,0.2); border-radius:6px; padding:0.5rem 1rem; font-size:12px; color:#c9b97c; line-height:1.5;">
@@ -1613,6 +1609,87 @@
     </div>
   </div>
 
+  <!-- PROTECȚIE 1 LUNĂ -->
+  <div class="section">
+    <div class="section-label">Protecție</div>
+    <div class="section-title">Protecția de 1 lună per obligațiune</div>
+
+    <p style="color:#9ca3af; font-size:14px; margin-bottom:1.25rem;">
+      Când o obligațiune expiră, capitalul revine, dar nu intră imediat înapoi în lucru.
+      În acest interval pierzi câștigul lunar al obligațiunii respective. Soluția: la cumpărare,
+      investești puțin în plus, iar surplusul generat se strânge deoparte și acoperă exact acea lună de pauză.
+    </p>
+
+    <div class="highlight">
+      <strong>Formula:</strong> capitalul se mărește cu <strong>1/N</strong>, unde N = numărul de luni ale obligațiunii.
+      <br>Capital extra = Baza ÷ N
+    </div>
+
+    <div class="calc-card">
+      <h4>Exemplu · 120.000 € pe 48 de luni (4 ani) la 7%</h4>
+      <div class="calc-row">
+        <span class="label">Câștig lunar al bazei (120.000 × 7% ÷ 12)</span>
+        <span class="value gold">700 € / lună</span>
+      </div>
+      <div class="calc-row">
+        <span class="label">Capital extra (120.000 ÷ 48)</span>
+        <span class="value gold">2.500 €</span>
+      </div>
+      <div class="calc-row">
+        <span class="label">Total investit în obligațiune</span>
+        <span class="value">122.500 €</span>
+      </div>
+      <div class="calc-row">
+        <span class="label">Surplus lunar (2.500 × 7% ÷ 12)</span>
+        <span class="value green">≈ 14,58 € / lună</span>
+      </div>
+      <div class="calc-row">
+        <span class="label">Surplus acumulat în 48 luni (14,58 × 48)</span>
+        <span class="value green">700 €</span>
+      </div>
+      <div class="calc-row">
+        <span class="label">Luna de pauză acoperită</span>
+        <span class="value green">✓ 700 € = 1 lună</span>
+      </div>
+    </div>
+
+    <div class="highlight green">
+      <strong>De ce iese exact:</strong> cuponul se simplifică. Capitalul extra (Baza ÷ N) produce în N luni
+      exact câștigul unei luni al bazei, indiferent dacă dobânda e 5%, 7% sau 10%.
+    </div>
+
+    <div class="calc-card">
+      <h4>Cât adaugi în plus, în funcție de durată</h4>
+      <div class="calc-row">
+        <span class="label">Obligațiune pe 12 luni (1 an)</span>
+        <span class="value gold">+ 8,33% (1/12)</span>
+      </div>
+      <div class="calc-row">
+        <span class="label">Obligațiune pe 24 luni (2 ani)</span>
+        <span class="value gold">+ 4,17% (1/24)</span>
+      </div>
+      <div class="calc-row">
+        <span class="label">Obligațiune pe 36 luni (3 ani)</span>
+        <span class="value gold">+ 2,78% (1/36)</span>
+      </div>
+      <div class="calc-row">
+        <span class="label">Obligațiune pe 48 luni (4 ani)</span>
+        <span class="value gold">+ 2,08% (1/48)</span>
+      </div>
+    </div>
+
+    <div class="highlight blue">
+      <strong>Regula:</strong> surplusul lunar nu se cheltuie și nu se reinvestește – îl ții deoparte în cont.
+      Când obligațiunea expiră și apare luna de pauză, folosești banii strânși ca să acoperi lipsa de venit.
+      Astfel, fluxul de 700 €/lună nu se întrerupe niciodată.
+    </div>
+
+    <div class="highlight" style="margin-top:0.75rem;">
+      <strong>Din ce bani:</strong> cei 2.500 € extra se iau din fondul de rezervă (180.000 € → 177.500 €).
+      Totalul rămâne 300.000 €, doar că o parte din rezervă lucrează în plus ca „asigurare" pentru pauze.
+    </div>
+  </div>
+
   <!-- MOBILITATE -->
   <div class="section">
     <div class="section-label">Comparație</div>
@@ -1648,7 +1725,6 @@
       <strong>Concluzie fiscală:</strong> din 400 € chirie brută, rămân efectiv în buzunar ~317 €.
       Aproape 20% se duc pe taxe și uzură – înainte să apară vreo problemă cu chiriașul.
       Obligațiunile de stat nu sunt taxate deloc.
-    </div>
 
     </div>
 
@@ -2089,14 +2165,20 @@ const age = 23;
 <script>
   (function() {
     const VALID = ['obligatiuni', 'obligațiuni'];
+    const KEY = 'plan-unlocked-until';
+    const DURATION = 30 * 24 * 60 * 60 * 1000; // 30 zile
     const input = document.getElementById('gate-input');
+
+    function showContent() {
+      document.getElementById('password-gate').style.display = 'none';
+      document.getElementById('page-content').style.display = 'block';
+    }
 
     function tryUnlock() {
       const val = input.value.trim().toLowerCase();
       if (VALID.includes(val)) {
-        document.getElementById('password-gate').style.display = 'none';
-        document.getElementById('page-content').style.display = 'block';
-        sessionStorage.setItem('plan-unlocked', '1');
+        try { localStorage.setItem(KEY, String(Date.now() + DURATION)); } catch (e) {}
+        showContent();
       } else {
         document.getElementById('gate-error').textContent = 'Parolă greșită.';
       }
@@ -2109,11 +2191,14 @@ const age = 23;
       if (VALID.includes(val)) tryUnlock();
     });
 
-
-    if (sessionStorage.getItem('plan-unlocked') === '1') {
-      document.getElementById('password-gate').style.display = 'none';
-      document.getElementById('page-content').style.display = 'block';
-    }
+    try {
+      const until = parseInt(localStorage.getItem(KEY), 10);
+      if (until && Date.now() < until) {
+        showContent();
+      } else {
+        localStorage.removeItem(KEY);
+      }
+    } catch (e) {}
   })();
 </script>
 
